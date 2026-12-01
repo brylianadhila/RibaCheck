@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Cek Transaksi — RibaCheck{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">FORMULIR PEMERIKSAAN</span>
+  <h1>Masukkan informasi transaksi</h1>
+  <p>Isi sesuai perjanjian atau rincian yang Anda miliki. Jika tidak mengetahui jawabannya, pilih “Tidak tahu”; jangan menebak.</p>
+</section>
+<form class="form-card" action="{{ url_for('cek') }}" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="form-section">
+    <h2><span>1</span> Informasi umum</h2>
+    <div class="field-grid">
+      <label>Nama platform / keterangan transaksi
+        <input name="nama_platform" maxlength="100" placeholder="Contoh: Platform A atau pinjaman pribadi" required>
+      </label>
+      <label>Jenis layanan
+        <select name="jenis_pinjaman" required>
+          <option value="tidak_diketahui">Tidak diketahui</option>
+          <option value="konvensional">Konvensional</option>
+          <option value="syariah">Syariah</option>
+        </select>
+      </label>
+      <label>Jenis akad
+        <select name="jenis_akad" required>
+          <option value="tidak_diketahui">Tidak diketahui</option>
+          <option value="qardh">Qardh (pinjaman)</option>
+          <option value="murabahah">Murabahah</option>
+          <option value="ijarah">Ijarah</option>
+          <option value="lainnya">Akad lainnya</option>
+        </select>
+      </label>
+      <label>Jangka waktu (bulan)
+        <input type="number" name="jangka_waktu" min="1" max="600" placeholder="Contoh: 6" required>
+      </label>
+      <label>Pokok pinjaman (Rp)
+        <input type="number" name="pokok" min="1" step="1" placeholder="1000000" required>
+      </label>
+      <label>Total pembayaran yang diwajibkan (Rp)
+        <input type="number" name="total" min="0" step="1" placeholder="1100000" required>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2><span>2</span> Rincian komponen pembayaran</h2>
+    <p class="form-hint">Masukkan nominal total masing-masing komponen yang tercantum. Jika tidak ada, isi 0. Bedakan biaya yang ditetapkan sejak awal dengan denda yang baru muncul karena keterlambatan.</p>
+    <div class="field-grid four">
+      <label>Bunga (Rp)<input type="number" name="bunga" min="0" value="0" required></label>
+      <label>Biaya administrasi (Rp)<input type="number" name="biaya_admin" min="0" value="0" required></label>
+      <label>Biaya layanan (Rp)<input type="number" name="biaya_layanan" min="0" value="0" required></label>
+      <label>Denda keterlambatan (Rp)<input type="number" name="denda" min="0" value="0" required></label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2><span>3</span> Ketentuan akad dan biaya</h2>
+    <div class="field-grid">
+      <label>Apakah tambahan pembayaran disyaratkan sejak awal akad?
+        <select name="tambahan_disyaratkan"><option value="tidak_tahu">Tidak tahu</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select>
+      </label>
+      <label>Apakah tambahan tersebut menjadi manfaat pemberi pinjaman?
+        <select name="manfaat_pemberi"><option value="tidak_tahu">Tidak tahu</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select>
+      </label>
+      <label>Dasar biaya administrasi
+        <select name="dasar_admin"><option value="tidak_ada">Tidak ada biaya</option><option value="biaya_riil">Biaya administrasi riil</option><option value="pokok_waktu">Dihitung dari pokok pinjaman atau waktu</option><option value="tidak_jelas">Tidak jelas / tidak diketahui</option></select>
+      </label>
+      <label>Dasar biaya layanan
+        <select name="dasar_layanan"><option value="tidak_ada">Tidak ada biaya</option><option value="jasa_nyata">Imbalan jasa nyata</option><option value="pokok_waktu">Dihitung dari pokok pinjaman atau waktu</option><option value="tidak_jelas">Tidak jelas / tidak diketahui</option></select>
+      </label>
+      <label>Penerima denda keterlambatan
+        <select name="penerima_denda"><option value="tidak_tahu">Tidak tahu</option><option value="tidak_ada">Tidak ada denda</option><option value="pemberi">Pemberi pinjaman</option><option value="sosial">Dana sosial</option><option value="lain">Pihak lain</option></select>
+      </label>
+      <label>Tujuan penggunaan denda
+        <select name="tujuan_denda"><option value="tidak_tahu">Tidak tahu</option><option value="tidak_ada">Tidak ada denda</option><option value="keuntungan">Tambahan keuntungan</option><option value="biaya_riil">Penggantian biaya riil</option><option value="sosial">Disalurkan untuk sosial</option><option value="lain">Tujuan lainnya</option></select>
+      </label>
+      <label>Kondisi peminjam saat terlambat
+        <select name="kondisi_peminjam"><option value="tidak_tahu">Tidak diketahui</option><option value="mampu_sengaja">Mampu, tetapi sengaja menunda</option><option value="tidak_mampu">Tidak mampu / keadaan memaksa</option><option value="lain">Kondisi lainnya</option></select>
+      </label>
+      <label>Dasar ganti rugi (ta'widh), jika ada
+        <select name="dasar_tawidh"><option value="tidak_ada">Tidak ada ta'widh</option><option value="kerugian_nyata">Kerugian nyata yang dapat dirinci</option><option value="berdasarkan_waktu">Dihitung berdasarkan waktu keterlambatan</option><option value="tidak_jelas">Tidak jelas / tidak diketahui</option></select>
+      </label>
+      <label>Apakah kerugian nyata didukung rincian atau bukti?
+        <select name="bukti_kerugian"><option value="tidak_tahu">Tidak diketahui</option><option value="ya">Ya</option><option value="tidak">Tidak</option><option value="tidak_ada">Tidak ada ta'widh</option></select>
+      </label>
+      <label>Apakah dokumen / ketentuan akad tersedia dan jelas?
+        <select name="akad_jelas"><option value="tidak_tahu">Tidak tahu</option><option value="ya">Ya, jelas</option><option value="tidak">Tidak / tidak tersedia</option></select>
+      </label>
+    </div>
+    <label>Catatan tambahan (opsional)
+      <textarea name="catatan" rows="4" maxlength="1000" placeholder="Tuliskan informasi lain yang tercantum dalam perjanjian..."></textarea>
+    </label>
+  </div>
+
+  <div class="form-consent"><b>Gunakan dokumen perjanjian sebagai acuan.</b><br>Penilaian biaya dan denda mengikuti akad, dasar pengenaan, tujuan, serta pihak penerima manfaat sebagaimana dijelaskan pada halaman Landasan Syariah.<br><br><b>Periksa kembali data.</b><br>Jangan masukkan NIK, nomor rekening, kata sandi, OTP, atau data pribadi sensitif. Data formulir hanya digunakan untuk menghasilkan tampilan analisis pada sesi ini.</div>
+  <button class="btn primary submit" type="submit">Analisis transaksi <span>→</span></button>
+</form>
+{% endblock %}

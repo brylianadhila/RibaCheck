@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}RibaCheck — Pahami Transaksi Pinjaman{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">EDUKASI KEUANGAN SYARIAH</span>
+    <h1>Pahami karakteristik transaksi pinjaman Anda.</h1>
+    <p>RibaCheck membantu memeriksa informasi pokok pinjaman, bunga, biaya, denda, dan akad untuk mengenali indikasi yang perlu ditelaah menurut prinsip syariah.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ url_for('cek') }}">Mulai pemeriksaan <span>→</span></a>
+      <a class="btn secondary" href="{{ url_for('landasan') }}">Pelajari landasan</a>
+    </div>
+    <p class="micro">Pemeriksaan awal berdasarkan informasi yang Anda masukkan. Tidak menggantikan konsultasi ahli syariah.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-circle"></div>
+    <div class="art-card">
+      <div class="art-icon">✓</div>
+      <div><b>Analisis transaksi</b><small>Periksa komponen dan akad</small></div>
+    </div>
+    <div class="art-verse">
+      <span>QS. Al-Baqarah 278–279</span>
+      <p>“Tinggalkan sisa riba...”</p>
+      <small>Pengingat untuk memahami ketentuan transaksi</small>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <span class="eyebrow">CARA KERJA</span>
+    <h2>Tiga langkah sederhana</h2>
+    <p>Masukkan informasi transaksi, tinjau indikator, lalu baca hasil analisis awal.</p>
+  </div>
+  <div class="steps">
+    <article class="step-card"><span>01</span><h3>Masukkan data</h3><p>Isi jumlah pinjaman, total pengembalian, rincian biaya, denda, dan jenis akad.</p></article>
+    <article class="step-card"><span>02</span><h3>Periksa indikator</h3><p>Sistem menghitung selisih pembayaran dan menelaah karakteristik yang Anda laporkan.</p></article>
+    <article class="step-card"><span>03</span><h3>Pahami hasil</h3><p>Baca temuan, hal yang perlu dikonfirmasi, dan landasan edukasi syariah.</p></article>
+  </div>
+</section>
+
+<section class="notice">
+  <div class="notice-icon">i</div>
+  <div><b>Penting: hasil bukan fatwa</b><p>Label hasil menunjukkan indikasi berdasarkan jawaban pengguna. Status hukum transaksi memerlukan pemeriksaan akad, substansi biaya, dokumen, dan ketentuan syariah oleh pihak yang kompeten.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RibaCheck membantu edukasi dan identifikasi awal karakteristik transaksi pinjaman online berdasarkan prinsip syariah.">
+  <title>{% block title %}RibaCheck{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">R</span> RibaCheck</a>
+    <button class="menu-toggle" aria-label="Buka menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Beranda</a>
+      <a href="{{ url_for('cek') }}">Cek Transaksi</a>
+      <a href="{{ url_for('landasan') }}">Landasan Syariah</a>
+      <a href="{{ url_for('edukasi') }}">Edukasi</a>
+      <a href="{{ url_for('panduan') }}">Panduan</a>
+      <a href="{{ url_for('tentang') }}">Tentang</a>
+    </div>
+  </nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <strong>RibaCheck</strong>
+    <p>Media edukasi dan identifikasi awal. Bukan fatwa, nasihat hukum, atau penilaian resmi terhadap penyedia pinjaman.</p>
+    <p>© 2026 RibaCheck · Dibuat untuk tujuan edukasi.</p>
+  </footer>
+</body>
+</html>

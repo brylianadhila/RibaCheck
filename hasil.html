@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Hasil Analisis — RibaCheck{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">HASIL PEMERIKSAAN</span>
+  <h1>Ringkasan analisis transaksi</h1>
+  <p>Platform / keterangan: <strong>{{ data.platform }}</strong></p>
+</section>
+<section class="result-status {{ result.status_type }}">
+  <span class="status-label">HASIL IDENTIFIKASI AWAL</span>
+  <h2>{{ result.status }}</h2>
+  <p>{{ result.summary }}</p>
+</section>
+<section class="summary-grid">
+  <article class="metric"><span>Pokok pinjaman</span><strong>Rp{{ "{:,.0f}".format(data.pokok) }}</strong></article>
+  <article class="metric"><span>Total pembayaran</span><strong>Rp{{ "{:,.0f}".format(data.total) }}</strong></article>
+  <article class="metric"><span>Selisih pembayaran</span><strong>Rp{{ "{:,.0f}".format(result.tambahan) }}</strong></article>
+  <article class="metric"><span>Persentase selisih</span><strong>{{ "%.2f"|format(result.persentase) }}%</strong></article>
+</section>
+<section class="content-card">
+  <h2>Informasi komponen yang dimasukkan</h2>
+  <div class="detail-list">
+    <div><span>Jenis layanan</span><b>{{ data.jenis_pinjaman|replace("_", " ")|title }}</b></div>
+    <div><span>Jenis akad</span><b>{{ data.jenis_akad|replace("_", " ")|title }}</b></div>
+    <div><span>Jangka waktu</span><b>{{ data.jangka_waktu }} bulan</b></div>
+    <div><span>Bunga</span><b>Rp{{ "{:,.0f}".format(data.bunga) }}</b></div>
+    <div><span>Biaya administrasi</span><b>Rp{{ "{:,.0f}".format(data.biaya_admin) }}</b></div>
+    <div><span>Biaya layanan</span><b>Rp{{ "{:,.0f}".format(data.biaya_layanan) }}</b></div>
+    <div><span>Denda</span><b>Rp{{ "{:,.0f}".format(data.denda) }}</b></div>
+    <div><span>Penerima denda</span><b>{{ data.penerima_denda|replace("_", " ")|title }}</b></div>
+    <div><span>Tujuan denda</span><b>{{ data.tujuan_denda|replace("_", " ")|title }}</b></div>
+    <div><span>Kondisi peminjam saat terlambat</span><b>{{ data.kondisi_peminjam|replace("_", " ")|title }}</b></div>
+    <div><span>Dasar ta'widh</span><b>{{ data.dasar_tawidh|replace("_", " ")|title }}</b></div>
+    <div><span>Bukti kerugian nyata</span><b>{{ data.bukti_kerugian|replace("_", " ")|title }}</b></div>
+  </div>
+</section>
+<section class="content-card">
+  <h2>Temuan pemeriksaan</h2>
+  <p>Temuan disusun dengan mengacu pada prinsip QS. Al-Baqarah ayat 278–279, konsep qardh, serta ketentuan biaya, ta'zir, dan ta'widh dalam proposal.</p>
+  {% if result.findings %}
+    {% for item in result.findings %}
+      <article class="finding {{ item.level }}"><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></article>
+    {% endfor %}
+  {% else %}
+    <p>Tidak ada temuan khusus dari indikator yang tercatat.</p>
+  {% endif %}
+</section>
+<section class="content-card">
+  <h2>Hal yang perlu dikonfirmasi</h2>
+  {% if result.cautions %}
+    {% for item in result.cautions %}
+      <article class="finding caution"><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></article>
+    {% endfor %}
+  {% else %}
+    <p>Tidak ada informasi tambahan yang ditandai belum jelas. Tetap periksa dokumen akad secara menyeluruh.</p>
+  {% endif %}
+</section>
+<section class="notice">
+  <div class="notice-icon">!</div>
+  <div><b>Batasan hasil</b><p>Analisis didasarkan pada data yang Anda masukkan dan aturan pemeriksaan awal. Hasil bukan fatwa atau keputusan hukum. Sistem tidak memverifikasi kontrak, bukti biaya, atau aliran dana secara otomatis. Status transaksi perlu dinilai berdasarkan akad dan keseluruhan substansi oleh ahli yang kompeten. Kepatuhan pada regulasi OJK juga tidak otomatis membuktikan kesesuaian syariah.</p></div>
+</section>
+<div class="hero-actions result-actions">
+  <a class="btn primary" href="{{ url_for('cek') }}">Periksa transaksi lain</a>
+  <a class="btn secondary" href="{{ url_for('landasan') }}">Baca landasan syariah</a>
+</div>
+{% endblock %}

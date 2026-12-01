@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Panduan — RibaCheck{% endblock %}
+{% block content %}
+<section class="page-head"><span class="eyebrow">ALUR PELAKSANAAN PROGRAM</span><h1>Bagaimana RibaCheck bekerja?</h1><p>RibaCheck menjalankan pemeriksaan awal secara bertahap berdasarkan ruang lingkup dan landasan hukum dalam proposal.</p></section>
+<section class="content-card">
+  <ol class="guide-list">
+    <li><b>Pengguna menyiapkan dokumen transaksi.</b><p>Siapkan perjanjian, rincian pokok pinjaman, total pembayaran, komponen bunga, biaya layanan atau administrasi, serta ketentuan denda. Jangan memasukkan data pribadi sensitif.</p></li>
+    <li><b>Pengguna mengisi informasi umum dan akad.</b><p>Masukkan jenis layanan, jenis akad, jangka waktu, pokok pinjaman, dan total pembayaran. Jika akad atau informasi tidak diketahui, pilih “Tidak diketahui”; jangan menebak.</p></li>
+    <li><b>Sistem menghitung selisih pembayaran.</b><p>Sistem menghitung total pembayaran dikurangi pokok pinjaman. Selisih ini hanya menjadi informasi awal, bukan bukti otomatis bahwa transaksi mengandung riba.</p></li>
+    <li><b>Sistem memeriksa bunga, biaya, dan denda.</b><p>Bunga ditelaah terutama pada akad qardh. Biaya layanan dan administrasi diperiksa berdasarkan jasa atau kebutuhan nyata, kewajaran, transparansi, dan kesesuaian akad. Denda ditelaah berdasarkan kondisi peminjam, penerima, dan tujuan penggunaannya.</p></li>
+    <li><b>Sistem membandingkan jawaban dengan landasan proposal.</b><p>Aturan pemeriksaan merujuk QS. Al-Baqarah ayat 278–279, konsep qardh, prinsip keadilan, serta Fatwa DSN-MUI Nomor 17/DSN-MUI/IX/2000, 19/DSN-MUI/IV/2001, 43/DSN-MUI/VIII/2004, 117/DSN-MUI/II/2018, dan 129/DSN-MUI/VII/2019.</p></li>
+    <li><b>Sistem menampilkan hasil identifikasi awal.</b><p>Hasil memuat ringkasan, selisih pembayaran, komponen yang diperiksa, temuan, dan informasi yang masih perlu dikonfirmasi. Hasil bukan fatwa atau penetapan halal/haram.</p></li>
+    <li><b>Pengguna melakukan pemeriksaan lanjutan.</b><p>Cocokkan hasil dengan dokumen akad dan bukti biaya. Jika terdapat keraguan, mintalah penilaian pihak yang kompeten dalam fikih muamalah atau keuangan syariah.</p></li>
+  </ol>
+</section>
+<section class="content-card">
+  <h2>Logika keputusan yang digunakan</h2>
+  <ul>
+    <li><b>Indikasi kuat riba:</b> bunga atau tambahan yang disyaratkan sebagai keuntungan pemberi pinjaman dalam akad qardh.</li>
+    <li><b>Memerlukan pemeriksaan:</b> akad atau dasar biaya tidak jelas; biaya dihitung dari pokok/waktu; denda menjadi keuntungan pemberi pinjaman; atau syarat ta'zir/ta'widh belum dapat dipastikan.</li>
+    <li><b>Tidak ditemukan indikasi dari indikator yang diperiksa:</b> data yang diisi tidak menunjukkan indikator kuat pada aturan awal. Status ini tidak sama dengan pernyataan transaksi pasti halal atau bebas riba.</li>
+  </ul>
+</section>
+<section class="notice"><div class="notice-icon">!</div><div><b>Lindungi data pribadi</b><p>Jangan masukkan NIK, nomor rekening, kata sandi, OTP, nomor kartu, atau informasi pribadi yang tidak diperlukan. Website tidak membutuhkan data tersebut.</p></div></section>
+{% endblock %}
